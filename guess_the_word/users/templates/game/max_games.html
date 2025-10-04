@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Daily Limit{% endblock %}
+{% block content %}
+<div class="text-center">
+    <h1 class="text-danger">🚫 Daily Limit Reached</h1>
+    <p class="lead">You’ve already played 3 games today. Come back tomorrow for more fun!</p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary">Go to Home</a>
+</div>
+{% endblock %}

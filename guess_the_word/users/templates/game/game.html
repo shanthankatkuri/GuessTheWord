@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Play Game{% endblock %}
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-3">Guess the Word 📝</h2>
+
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        <div class="input-group w-50 mx-auto">
+            <input type="text" name="guess" maxlength="5" class="form-control text-uppercase" placeholder="Enter 5-letter word" required>
+            <button type="submit" class="btn btn-success">Submit</button>
+        </div>
+    </form>
+
+    {% if message %}
+        <div class="alert alert-success">{{ message }}</div>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="play_again" class="btn btn-warning">Play Again</button>
+        </form>
+    {% endif %}
+
+    <h4>Your Guesses:</h4>
+    <div class="d-flex flex-column align-items-center">
+        {% for guess_letters in guesses_with_colors %}
+    <div class="d-flex mb-2">
+        {% for letter_data in guess_letters %}
+            {% if letter_data.color == "G" %}
+                <div class="border rounded bg-success text-white fw-bold d-flex align-items-center justify-content-center mx-1" style="width:50px;height:50px;">{{ letter_data.letter }}</div>
+            {% elif letter_data.color == "O" %}
+                <div class="border rounded bg-warning text-dark fw-bold d-flex align-items-center justify-content-center mx-1" style="width:50px;height:50px;">{{ letter_data.letter }}</div>
+            {% else %}
+                <div class="border rounded bg-secondary text-white fw-bold d-flex align-items-center justify-content-center mx-1" style="width:50px;height:50px;">{{ letter_data.letter }}</div>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endfor %}
+    </div>
+</div>
+{% endblock %}

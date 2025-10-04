@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Welcome to Guess The Word! 🎮</h1>
+    
+    {% if user.is_authenticated %}
+        <p class="lead">Hello, {{ user.username }}!</p>
+        <a href="{% url 'game' %}" class="btn btn-primary btn-lg">Play Game</a>
+        
+        {% if user.is_staff %}
+        <hr class="my-4">
+        <h3>Admin Reports</h3>
+        <div class="mt-3">
+            <a href="{% url 'daily_report' %}" class="btn btn-info me-2">Daily Report</a>
+            <a href="{% url 'user_report' %}" class="btn btn-info">User Report</a>
+        </div>
+        {% endif %}
+    {% else %}
+        <p class="lead">Please log in to start playing!</p>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login</a>
+    {% endif %}
+</div>
+{% endblock %}

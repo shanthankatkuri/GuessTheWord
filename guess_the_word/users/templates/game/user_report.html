@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}User Report{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>User Report</h2>
+    
+    <form method="get" class="mb-4">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="form-label">Select User:</label>
+                <select name="user_id" class="form-control">
+                    <option value="">-- Select a user --</option>
+                    {% for user in users %}
+                        <option value="{{ user.id }}" {% if selected_user and selected_user.id == user.id %}selected{% endif %}>
+                            {{ user.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary form-control">View Report</button>
+            </div>
+        </div>
+    </form>
+    
+    {% if selected_user %}
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Game History for {{ selected_user.username }}</h5>
+            
+            {% if game_stats %}
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Target Word</th>
+                        <th>Number of Guesses</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for game in game_stats %}
+                    <tr>
+                        <td>{{ game.date|date:"Y-m-d" }}</td>
+                        <td>{{ game.target_word }}</td>
+                        <td>{{ game.guesses }}</td>
+                        <td>
+                            {% if game.won %}
+                                <span class="badge bg-success">Won</span>
+                            {% else %}
+                                <span class="badge bg-danger">Lost</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="mt-3">No games played yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Daily Report{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Daily Report</h2>
+    
+    <form method="get" class="mb-4">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="form-label">Select Date:</label>
+                <input type="date" name="date" class="form-control" value="{{ selected_date|date:'Y-m-d' }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary form-control">View Report</button>
+            </div>
+        </div>
+    </form>
+    
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Statistics for {{ selected_date|date:"F d, Y" }}</h5>
+            <table class="table table-bordered mt-3">
+                <tr>
+                    <th>Total Users Played</th>
+                    <td>{{ total_users }}</td>
+                </tr>
+                <tr>
+                    <th>Total Games Played</th>
+                    <td>{{ total_games }}</td>
+                </tr>
+                <tr>
+                    <th>Correct Guesses (Wins)</th>
+                    <td>{{ correct_guesses }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+</div>
+{% endblock %}
